@@ -37,7 +37,7 @@ body {
 .mag-single-hero .kicker { font-family: -apple-system, sans-serif; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mag-accent); font-weight: 700; margin-bottom: 0.75rem; }
 .mag-single-hero h1 { font-size: 2.75rem; line-height: 1.12; margin-bottom: 1rem; }
 .mag-single-hero .byline { font-family: -apple-system, sans-serif; font-size: 0.85rem; color: #777777; }
-.mag-single-hero img { width: 100%; max-height: 480px; object-fit: cover; margin: 2rem 0; border-radius: 0.5rem; }
+.mag-featured-image { width: 100%; max-height: 480px; object-fit: cover; margin: 2rem 0; border-radius: 0.5rem; }
 
 @media (max-width: 900px) {
     .mag-feature { grid-template-columns: 1fr; }
