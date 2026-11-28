@@ -16,7 +16,7 @@
     <div class="container">
         <div style="max-width: 800px; margin: 0 auto;">
             @if($post->featured_image)
-                <img src="{{ $post->featured_image->url ?? '' }}" alt="{{ $post->title }}" style="width: 100%; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <img src="{{ $post->featured_image->url ?? '' }}" alt="{{ $post->title }}" style="width: 100%; max-height: 480px; object-fit: cover; border-radius: 0.5rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             @endif
             
             <div class="post-content" style="line-height: 1.8; font-size: 1.125rem;">
