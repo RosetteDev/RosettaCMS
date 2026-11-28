@@ -274,6 +274,9 @@ class ThemeController extends Controller
                 'theme' => $slug,
             ]);
 
+            // Invalidate the full-page cache so the new theme shows immediately.
+            \App\Services\ContentCache::bump();
+
             return redirect()->route('admin.themes.index')
                 ->with('success', "Theme '{$slug}' has been activated.");
         }

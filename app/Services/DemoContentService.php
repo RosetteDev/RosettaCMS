@@ -85,6 +85,11 @@ class DemoContentService
             $created++;
         }
 
+        // New content is live — invalidate the full-page cache.
+        if ($created > 0) {
+            \App\Services\ContentCache::bump();
+        }
+
         return ['created' => $created, 'skipped' => $skipped, 'error' => null];
     }
 }
