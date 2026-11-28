@@ -711,7 +711,8 @@
         <div class="card-header">
             <h2>Upload Media</h2>
         </div>
-        <form action="{{ route('admin.media.store') }}" class="dropzone" id="dropzone-form">
+        <form action="{{ route('admin.media.store') }}" method="post" enctype="multipart/form-data" class="dropzone" id="dropzone-form">
+            @csrf
             <input type="file" name="file[]" id="file-input" multiple style="display: none;" accept="image/*,video/*,application/pdf">
             <div class="upload-zone">
                 <div class="upload-icon"> cloud_upload </div>

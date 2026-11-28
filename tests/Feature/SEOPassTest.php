@@ -510,6 +510,16 @@ class SEOPassTest extends TestCase
         $this->assertSame('A test photo', $media->alt_text);
     }
 
+    public function test_media_upload_form_includes_csrf_and_multipart_encoding(): void
+    {
+        $response = $this->actingAs($this->user)->get('/admin/media');
+
+        $response->assertOk();
+        $response->assertSee('name="_token"', false);
+        $response->assertSee('method="post"', false);
+        $response->assertSee('enctype="multipart/form-data"', false);
+    }
+
     // --- 410 error page ------------------------------------------------------
 
     public function test_410_error_page_renders_with_noindex(): void
