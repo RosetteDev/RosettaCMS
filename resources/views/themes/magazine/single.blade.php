@@ -12,7 +12,7 @@
 
         <div class="container">
             @if($post->featured_image_url)
-                <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
+                <img class="mag-featured-image" src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
             @endif
             <div class="post-content" style="max-width:760px;margin:0 auto;padding-bottom:3rem;">{!! $post->rendered_content !!}</div>
         </div>

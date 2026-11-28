@@ -30,7 +30,7 @@ body {
 .single-post-hero { text-align: center; padding: 3.5rem 0 2rem; }
 .single-post-hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 0.75rem; }
 .single-post-hero .meta { font-family: -apple-system, sans-serif; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: #a8a29e; }
-.single-post-hero img { width: 100%; border-radius: 0.75rem; max-height: 480px; object-fit: cover; margin-bottom: 2rem; }
+.featured-image { width: 100%; border-radius: 0.75rem; max-height: 480px; object-fit: cover; margin-bottom: 2rem; }
 
 .single-body { max-width: 700px; margin: 0 auto; padding-bottom: 4rem; }
 .single-body .post-content { font-size: 1.15rem; line-height: 1.85; }

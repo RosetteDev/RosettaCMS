@@ -10,7 +10,7 @@
 
     <article class="container single-body">
         @if($post->featured_image_url)
-            <img src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
+            <img class="featured-image" src="{{ $post->featured_image_url }}" alt="{{ $post->title }}">
         @endif
         <div class="post-content">{!! $post->rendered_content !!}</div>
 
