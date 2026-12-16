@@ -56,7 +56,7 @@ class ThemeController extends Controller
                     
                     // Get screenshots URL
                     if ($themeData['has_screenshot']) {
-                        $themeData['screenshot_url'] = url('themes/' . basename($directory) . '/screenshot.png');
+                        $themeData['screenshot_url'] = route('admin.themes.screenshot', ['slug' => basename($directory)]);
                     }
                     
                     $themes[] = $themeData;
@@ -65,6 +65,17 @@ class ThemeController extends Controller
         }
         
         return $themes;
+    }
+
+    /** Serve a theme preview without requiring the themes directory to be public. */
+    public function screenshot(string $slug)
+    {
+        $directory = base_path('themes/' . $slug);
+        $path = $directory . '/screenshot.png';
+
+        abort_unless(File::isFile($directory . '/theme.json') && File::isFile($path), 404);
+
+        return response()->file($path, ['Content-Type' => 'image/png']);
     }
 
     /**

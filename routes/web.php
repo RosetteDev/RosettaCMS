@@ -561,6 +561,8 @@ Route::middleware(['auth', 'role:admin|editor', 'log.activity'])->group(function
     Route::prefix('admin/themes')->middleware('role:admin')->name('admin.themes.')->group(function () {
         Route::get('/', [ThemeController::class, 'index'])->name('index');
         Route::post('/upload', [ThemeController::class, 'upload'])->name('upload');
+        Route::get('/{slug}/screenshot', [ThemeController::class, 'screenshot'])
+            ->where('slug', '[A-Za-z0-9_-]+')->name('screenshot');
         Route::get('/{slug}', [ThemeController::class, 'edit'])->name('edit');
         Route::post('/{slug}', [ThemeController::class, 'update'])->name('update');
         Route::post('/{slug}/demo-content', [ThemeController::class, 'installDemoContent'])->name('demo-content');

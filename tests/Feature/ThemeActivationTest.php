@@ -57,6 +57,21 @@ class ThemeActivationTest extends TestCase
         $this->assertSame('MISS', $response->headers->get('X-Full-Page-Cache'));
     }
 
+    public function test_admin_can_view_theme_screenshots_without_public_theme_assets(): void
+    {
+        $this->actingAs($this->admin)->get('/admin/themes')
+            ->assertOk()
+            ->assertSee(route('admin.themes.screenshot', ['slug' => 'blog']));
+
+        $response = $this->actingAs($this->admin)->get('/admin/themes/blog/screenshot');
+        $response->assertOk()->assertHeader('Content-Type', 'image/png');
+        $this->assertSame(realpath(base_path('themes/blog/screenshot.png')), $response->baseResponse->getFile()->getRealPath());
+
+        $this->actingAs($this->admin)->get('/admin/themes/nonexistent/screenshot')->assertNotFound();
+        auth()->logout();
+        $this->get('/admin/themes/blog/screenshot')->assertRedirect('/login');
+    }
+
     public function test_theme_activation_rejects_a_non_renderable_theme(): void
     {
         $response = $this->actingAs($this->admin)->post('/admin/themes/does-not-exist', [

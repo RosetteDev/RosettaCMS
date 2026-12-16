@@ -76,7 +76,7 @@
             
             <!-- Pagination -->
             <div style="padding: 1rem; display: flex; justify-content: center;">
-                {{ $pages->links() }}
+                {{ $pages->links('pagination::bootstrap-5') }}
             </div>
         @else
             <div style="padding: 3rem; text-align: center; color: var(--text-color);">
