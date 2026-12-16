@@ -87,6 +87,7 @@ class PluginController extends Controller
             return back()->with('error', 'That plugin could not be found.');
         }
 
+        \App\Services\ContentCache::bump();
         return back()->with('success', 'Plugin activated. It will load on the next request.');
     }
 
@@ -97,6 +98,7 @@ class PluginController extends Controller
     {
         $loader->deactivate($id);
 
+        \App\Services\ContentCache::bump();
         return back()->with('success', 'Plugin deactivated.');
     }
 }

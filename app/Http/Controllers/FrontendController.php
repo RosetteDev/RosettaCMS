@@ -22,16 +22,6 @@ class FrontendController extends Controller
     use CacheHelper;
 
     /**
-     * Resolved sites, keyed by request host.
-     *
-     * Laravel reuses controller instances across requests within a single
-     * process, so request context must never be cached in a plain property.
-     *
-     * @var array<string, Site|null>
-     */
-    protected array $sites = [];
-
-    /**
      * Resolved settings, keyed by site id.
      *
      * @var array<int, SiteSetting>
@@ -43,13 +33,13 @@ class FrontendController extends Controller
      */
     protected function site(): ?Site
     {
-        $host = request()->getHost();
-
-        if (!array_key_exists($host, $this->sites)) {
-            $this->sites[$host] = Site::where('domain', $host)->first() ?: Site::first();
+        $request = request();
+        if (!$request->attributes->has('rosetta.site')) {
+            $site = Site::where('domain', $request->getHost())->first() ?: Site::first();
+            $request->attributes->set('rosetta.site', $site);
         }
 
-        return $this->sites[$host];
+        return $request->attributes->get('rosetta.site');
     }
 
     /**
@@ -104,11 +94,9 @@ class FrontendController extends Controller
         $site = $this->site();
         // A designated static homepage takes over the front page.
         if ($site && $site->home_post_id) {
-            $homepage = $site->homepage;
+            $homepage = $site->homepage()->where('site_id', $site->id)->published()->first();
 
-            if ($homepage
-                && $homepage->status === 'published'
-                && (!$homepage->published_at || $homepage->published_at->isPast())) {
+            if ($homepage) {
                 return $this->render($homepage->post_type === 'page' ? 'page' : 'single', [
                     'post' => $homepage,
                     'page' => $homepage,
@@ -1431,6 +1419,10 @@ class FrontendController extends Controller
      */
     protected function canonicalUrlFor(Post $post, ?string $slug = null): string
     {
+        if ($this->site()?->home_post_id == $post->id) {
+            return url('/');
+        }
+
         $slug = $slug ?: $post->slug;
 
         return url(($post->post_type === 'page' ? '/pages/' : '/posts/') . $slug);

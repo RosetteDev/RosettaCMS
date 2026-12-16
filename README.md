@@ -150,6 +150,16 @@ Rosetta CMS uses a modular plugin system. Each plugin is located in `app/Plugins
 3. Register your plugin in `config/plugins.php`
 4. Implement your plugin's functionality
 
+### Editing the homepage
+
+Under **Pages**, publish a page, select it in **Homepage** and choose **Save homepage**. Use **Edit homepage** to reopen the normal editor, including its block builder. Selecting **Theme default** restores the original front page without deleting any content. Only administrators can change the selection. Each site has its own selection.
+
+### Optional plugins
+
+Browse the [RosettaCMS plugin collection](https://github.com/RosetteDev/RosettaCMS-Plugins) and install individual downloads under `plugins/`. The collection is distributed separately from the CMS.
+
+Plugin developers can render fields with `rosetta_editor_sidebar` (post, type), validate and save namespaced metadata with `rosetta_editor_extensions` (extensions, request, post, type), and extend sanitized HTML with `rosetta_rendered_content` (HTML, post). Check permissions before accepting input and escape every value used in plugin markup.
+
 ### WordPress Plugins
 
 Rosetta can also run traditional WordPress plugins without modification. Drop a

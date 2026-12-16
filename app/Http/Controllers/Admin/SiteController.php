@@ -77,11 +77,14 @@ class SiteController extends Controller
             'name' => 'required|string|max:255',
             'domain' => 'nullable|string|max:255|unique:sites,domain,' . $site->id,
             'description' => 'nullable|string',
-            'home_post_id' => 'nullable|exists:posts,id',
+            'home_post_id' => $site->homepageRules(),
             'default_language_id' => 'nullable|exists:languages,id',
         ]);
 
         $site->update($validated);
+        if ($site->wasChanged('home_post_id')) {
+            \App\Services\ContentCache::bump();
+        }
 
         return redirect()->route('admin.sites.index')
             ->with('success', 'Site updated successfully.');

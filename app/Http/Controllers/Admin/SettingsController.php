@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Language;
 use App\Models\LanguageContent;
-use App\Models\Post;
 use App\Models\Site;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
@@ -71,10 +70,7 @@ class SettingsController extends Controller
         $site = Site::first();
         $settings = SiteSetting::forSite($site);
 
-        $pages = Post::where('post_type', 'page')
-            ->where('status', 'published')
-            ->orderBy('title')
-            ->get();
+        $pages = $site?->homepageChoices()->get() ?? collect();
 
         $translationLanguages = Language::where('is_active', true)
             ->where('is_default', false)
@@ -102,9 +98,8 @@ class SettingsController extends Controller
             abort(404);
         }
 
-        $validated = $request->validate($this->sectionRules($section));
-
         $site = Site::firstOrFail();
+        $validated = $request->validate($this->sectionRules($section, $site));
         $settings = SiteSetting::firstOrNew(['site_id' => $site->id]);
 
         // Map form field names to the underlying schema where they differ.
@@ -185,7 +180,7 @@ class SettingsController extends Controller
     /**
      * Validation rules for the fields owned by the given section.
      */
-    protected function sectionRules(string $section): array
+    protected function sectionRules(string $section, Site $site): array
     {
         $all = [
             // Site information
@@ -265,7 +260,7 @@ class SettingsController extends Controller
             'tax_rate' => 'nullable|numeric|min:0|max:100',
 
             // Home page selection
-            'home_post_id' => 'nullable|integer|exists:posts,id',
+            'home_post_id' => $site->homepageRules(),
 
             // Custom form fields (JSON-encoded array)
             'custom_form_fields' => 'nullable|string|max:20000',

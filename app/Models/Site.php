@@ -98,6 +98,21 @@ class Site extends Model
         return $this->belongsToMany(User::class, 'site_user')->withTimestamps();
     }
 
+    /** Only public pages owned by this site may be selected as a new homepage. */
+    public function homepageChoices()
+    {
+        return $this->posts()->published()->where('post_type', 'page')->orderBy('title');
+    }
+
+    public function homepageRules(): array
+    {
+        return ['bail', 'nullable', 'integer', function ($attribute, $id, $fail) {
+            if (!$this->homepageChoices()->whereKey($id)->exists()) {
+                $fail('Choose a published page belonging to this site.');
+            }
+        }];
+    }
+
     /**
      * Get the homepage post for the site.
      */

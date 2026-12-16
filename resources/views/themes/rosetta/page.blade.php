@@ -27,6 +27,7 @@
         <section style="padding: 4rem 0;">
             <div class="container">
                 @include('themes.rosetta.partials.blocks', ['post' => $page])
+                {!! $page->withExtensions('') !!}
             </div>
         </section>
     @else

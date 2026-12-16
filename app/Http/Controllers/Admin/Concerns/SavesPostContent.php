@@ -121,6 +121,15 @@ trait SavesPostContent
             $meta['custom_fields'] = $customFields;
         }
 
+        // Preserve plugin data on partial updates and while a plugin is inactive.
+        $extensions = $post->meta['extensions'] ?? [];
+        if (function_exists('apply_filters')) {
+            $extensions = apply_filters('rosetta_editor_extensions', $extensions, $request, $post, $type);
+        }
+        if ($extensions) {
+            $meta['extensions'] = $extensions;
+        }
+
         $post->fill([
             'site_id' => $validated['site_id'] ?? $post->site_id ?? optional(Site::first())->id,
             'title' => $validated['title'],

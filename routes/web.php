@@ -317,6 +317,7 @@ Route::middleware(['auth', 'role:admin|editor', 'log.activity'])->group(function
     // Pages management
     Route::prefix('admin/pages')->name('admin.pages.')->group(function () {
         Route::get('/', [PageController::class, 'index'])->name('index');
+        Route::put('/homepage/{site}', [PageController::class, 'homepage'])->middleware('role:admin')->name('homepage');
         Route::get('/create', [PageController::class, 'create'])->name('create');
         Route::post('/', [PageController::class, 'store'])->name('store');
         Route::get('/{page}/edit', [PageController::class, 'edit'])->name('edit');

@@ -15,6 +15,6 @@ class ContentCache
 {
     public static function bump(): void
     {
-        Cache::put('content_version', now()->timestamp, 3600);
+        Cache::put('content_version', (int) (microtime(true) * 1000000), 3600);
     }
 }

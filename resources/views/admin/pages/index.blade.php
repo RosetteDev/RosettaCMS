@@ -9,6 +9,37 @@
         </div>
     </div>
 
+    @foreach($sites as $site)
+        <section class="card p-3 mb-3">
+            <h2 class="h5">Homepage @if($sites->count() > 1) · {{ $site->name }} @endif</h2>
+            @if($site->homepage && $site->homepage->site_id == $site->id)
+                <p>{{ $site->homepage->title }}
+                    <a href="{{ route($site->homepage->post_type === 'page' ? 'admin.pages.edit' : 'admin.posts.edit', $site->homepage) }}">Edit homepage</a>
+                    @unless($site->homepageChoices->contains($site->homepage))
+                        <span class="text-muted">Only published, unexpired content appears on the site.</span>
+                    @endunless
+                </p>
+            @else
+                <p>The active theme supplies the homepage. Publish a page to use your own content.</p>
+            @endif
+            @if(auth()->user()->hasRole('admin'))
+                <form method="POST" action="{{ route('admin.pages.homepage', $site) }}" class="d-flex gap-2 flex-wrap align-items-center">
+                    @csrf
+                    @method('PUT')
+                    <label for="homepage-{{ $site->id }}">Display</label>
+                    <select class="form-select w-auto" id="homepage-{{ $site->id }}" name="home_post_id">
+                        <option value="">Theme default</option>
+                        @foreach($site->homepageChoices as $choice)
+                            <option value="{{ $choice->id }}" @selected($choice->id == $site->home_post_id)>{{ $choice->title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="btn btn-primary">Save homepage</button>
+                </form>
+            @endif
+        </section>
+    @endforeach
+    @error('home_post_id') <p role="alert">{{ $message }}</p> @enderror
+
     <!-- Actions Bar -->
     <div style="padding: 1rem 0; display: flex; justify-content: space-between; align-items: center;">
         <div>

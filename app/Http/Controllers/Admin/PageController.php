@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use App\Models\Post;
-use App\Models\Block;
+use App\Models\Site;
+use App\Services\ContentCache;
 
 class PageController extends PostController
 {
@@ -31,7 +32,18 @@ class PageController extends PostController
 
         $settings = SiteSetting::forSite();
 
-        return view('admin.pages.index', compact('pages', 'settings'));
+        $sites = Site::with(['homepage:id,title,post_type,site_id', 'homepageChoices:id,title,site_id'])->get();
+
+        return view('admin.pages.index', compact('pages', 'settings', 'sites'));
+    }
+
+    public function homepage(Request $request, Site $site)
+    {
+        $data = $request->validate(['home_post_id' => ['present', ...$site->homepageRules()]]);
+        $site->update($data);
+        ContentCache::bump();
+
+        return redirect()->route('admin.pages.index')->with('success', 'Homepage updated.');
     }
 
     /**
@@ -128,6 +140,7 @@ class PageController extends PostController
         }
 
         $page->delete();
+        ContentCache::bump();
 
         return redirect()->route('admin.pages.index')
             ->with('success', 'Page deleted successfully.');

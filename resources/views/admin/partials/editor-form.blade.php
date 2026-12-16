@@ -363,6 +363,9 @@
                          class="img-fluid rounded mt-3 {{ old('featured_image', $post->featured_image) ? '' : 'd-none' }}">
                 </div>
             </div>
+            @if(function_exists('do_action'))
+                @php(do_action('rosetta_editor_sidebar', $post, $postType))
+            @endif
         </div>
     </div>
 </form>

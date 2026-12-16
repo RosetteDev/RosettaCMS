@@ -232,11 +232,7 @@ class Post extends Model
     {
         $content = (string) $this->content;
 
-        if ($content === '') {
-            return '';
-        }
-
-        if (!preg_match('/<\/[a-z][^>]*>/i', $content)) {
+        if ($content !== '' && !preg_match('/<\/[a-z][^>]*>/i', $content)) {
             $converter = new \League\CommonMark\CommonMarkConverter([
                 'html_input' => 'strip',
                 'allow_unsafe_links' => false,
@@ -247,7 +243,13 @@ class Post extends Model
 
         // Always sanitize before output, whether the stored value was Markdown
         // or raw HTML, so no view can render untrusted markup.
-        return $this->sanitize($content);
+        return $this->withExtensions($content === '' ? '' : $this->sanitize($content));
+    }
+
+    /** Trusted plugins can append their own escaped markup after sanitization. */
+    public function withExtensions(string $html): string
+    {
+        return function_exists('apply_filters') ? apply_filters('rosetta_rendered_content', $html, $this) : $html;
     }
 
     /**
